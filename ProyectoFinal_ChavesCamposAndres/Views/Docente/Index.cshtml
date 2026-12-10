@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Curso>
+@{
+    ViewData["Title"] = "Mis cursos asignados";
+}
+<h1>Mis cursos asignados</h1>
+<p>Carrera: @ViewBag.Carrera</p>
+@if (!Model.Any())
+{
+    <p>Todavía no tienes cursos asignados.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Curso</th>
+                    <th>Créditos</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var curso in Model)
+                {
+                    <tr>
+                        <td>@curso.Codigo</td>
+                        <td>@curso.Nombre</td>
+                        <td>@curso.Creditos</td>
+                        <td>
+                            <a class="enlace"
+                               asp-action="Estudiantes"
+                               asp-route-id="@curso.Id">Ver estudiantes</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

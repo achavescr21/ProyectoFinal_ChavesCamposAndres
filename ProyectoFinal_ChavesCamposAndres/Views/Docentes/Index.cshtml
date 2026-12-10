@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Docente>
+@{
+    ViewData["Title"] = "Docentes";
+}
+<h1>Docentes</h1>
+<a class="boton" asp-action="Crear">Registrar docente</a>
+@if (!Model.Any())
+{
+    <p>No hay docentes registrados.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Identificación</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Carrera</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var docente in Model)
+                {
+                    <tr>
+                        <td>@docente.Identificacion</td>
+                        <td>@docente.NombreCompleto</td>
+                        <td>@docente.Correo</td>
+                        <td>@(docente.Carrera?.Nombre ?? "Sin asignar")</td>
+                        <td>
+                            <a class="enlace" asp-action="Editar"
+                               asp-route-id="@docente.Id">Editar</a>
+                            <a class="enlace" asp-action="AsignarCarrera"
+                               asp-route-id="@docente.Id">Asignar carrera</a>
+                            <a class="enlace" asp-action="Eliminar"
+                               asp-route-id="@docente.Id">Eliminar</a>
+                            @if (docente.UsuarioId is null)
+                            {
+                                <a class="enlace" asp-action="HabilitarAcceso"
+                                   asp-route-id="@docente.Id">Habilitar acceso</a>
+                            }
+                            else
+                            {
+                                <span>Acceso habilitado</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

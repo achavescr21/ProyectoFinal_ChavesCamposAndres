@@ -1,0 +1,19 @@
+﻿@model Docente
+@{
+    ViewData["Title"] = "Eliminar docente";
+}
+<h1>Eliminar docente</h1>
+<div asp-validation-summary="ModelOnly" class="errores"></div>
+<p>@Model.NombreCompleto — @Model.Identificacion</p>
+@if (ViewBag.Bloqueado is true)
+{
+    <p>El docente tiene cursos asignados. Retira esas asignaciones antes de eliminarlo.</p>
+}
+else
+{
+    <p>¿Deseas eliminar al docente y su cuenta de acceso, si tiene una?</p>
+    <form asp-action="Eliminar" asp-route-id="@Model.Id" method="post">
+        <button class="boton" type="submit">Eliminar docente</button>
+    </form>
+}
+<a class="boton secundario" asp-action="Index">Cancelar</a>

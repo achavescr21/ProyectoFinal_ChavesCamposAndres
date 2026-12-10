@@ -1,0 +1,30 @@
+﻿@model Docente
+@{
+    ViewData["Title"] =
+        Model.Id == 0 ? "Registrar docente" : "Editar docente";
+}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="Guardar" method="post" class="formulario">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="errores"></div>
+    <div class="campo">
+        <label asp-for="NombreCompleto"></label>
+        <input asp-for="NombreCompleto" />
+        <span asp-validation-for="NombreCompleto"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Identificacion"></label>
+        <input asp-for="Identificacion" />
+        <span asp-validation-for="Identificacion"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Correo"></label>
+        <input asp-for="Correo" />
+        <span asp-validation-for="Correo"></span>
+    </div>
+    <button class="boton" type="submit">Guardar docente</button>
+    <a class="boton secundario" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

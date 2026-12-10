@@ -1,0 +1,19 @@
+﻿@model AsignacionVM
+@{
+    ViewData["Title"] = "Asignar carrera";
+}
+<h1>Asignar carrera</h1>
+<p>Docente: @ViewBag.Nombre</p>
+<form asp-action="AsignarCarrera" method="post" class="formulario">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="errores"></div>
+    <div class="campo">
+        <label asp-for="SeleccionId">Carrera</label>
+        <select asp-for="SeleccionId" asp-items="ViewBag.Opciones">
+            <option value="0">Sin asignar</option>
+        </select>
+        <span asp-validation-for="SeleccionId"></span>
+    </div>
+    <button class="boton" type="submit">Guardar asignación</button>
+    <a class="boton secundario" asp-action="Index">Cancelar</a>
+</form>

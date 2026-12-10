@@ -11,6 +11,10 @@ public class InicioController : Controller
         {
             return View("Administrador");
         }
+        if (User.IsInRole("Docente"))
+        {
+            return RedirectToAction("Index", "Docente");
+        }
         return RedirectToAction("Index", "Estudiante");
     }
     [AllowAnonymous]

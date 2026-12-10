@@ -18,6 +18,7 @@ else
                     <th>Curso</th>
                     <th>Créditos</th>
                     <th>Carrera</th>
+                    <th>Docente</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -29,10 +30,14 @@ else
                         <td>@curso.Nombre</td>
                         <td>@curso.Creditos</td>
                         <td>@curso.Carrera?.Nombre</td>
+                        <td>@(curso.Docente?.NombreCompleto ?? "Sin asignar")</td>
                         <td>
                             <a class="enlace" asp-action="Editar"
                                asp-route-id="@curso.Id">Editar</a>
-
+                            <a class="enlace"
+                               asp-controller="Asignaciones"
+                               asp-action="Docente"
+                               asp-route-id="@curso.Id">Asignar docente</a>
                             <a class="enlace" asp-action="Eliminar"
                                asp-route-id="@curso.Id">Eliminar</a>
                         </td>

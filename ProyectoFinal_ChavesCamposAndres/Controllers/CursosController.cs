@@ -25,6 +25,7 @@ public class CursosController : Controller
     {
         return View(await _db.Cursos.AsNoTracking()
             .Include(x => x.Carrera)
+            .Include(x => x.Docente)
             .OrderBy(x => x.Codigo)
             .ToListAsync());
     }

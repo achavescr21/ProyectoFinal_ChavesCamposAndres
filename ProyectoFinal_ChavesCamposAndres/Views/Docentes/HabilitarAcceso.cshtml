@@ -1,0 +1,27 @@
+﻿@model AccesoDocenteVM
+@{
+    ViewData["Title"] = "Habilitar acceso de docente";
+}
+<h1>Habilitar acceso de docente</h1>
+<p>Docente: @ViewBag.Nombre</p>
+<p>Correo para ingresar: @ViewBag.Correo</p>
+<form asp-action="HabilitarAcceso" method="post" class="formulario">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="errores"></div>
+    <div class="campo">
+        <label asp-for="Clave"></label>
+        <input asp-for="Clave" autocomplete="new-password" />
+        <span asp-validation-for="Clave"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="ConfirmarClave"></label>
+        <input asp-for="ConfirmarClave" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmarClave"></span>
+    </div>
+    <p>Usa al menos ocho caracteres, con mayúscula, minúscula, número y símbolo.</p>
+    <button class="boton" type="submit">Habilitar acceso</button>
+    <a class="boton secundario" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

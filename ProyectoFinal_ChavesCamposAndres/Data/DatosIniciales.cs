@@ -13,7 +13,7 @@ public static class DatosIniciales
             .GetRequiredService<UserManager<Usuario>>();
         var configuracion = alcance.ServiceProvider
             .GetRequiredService<IConfiguration>();
-        foreach (var nombre in new[] { "Administrador", "Estudiante" })
+        foreach (var nombre in new[] { "Administrador", "Estudiante", "Docente" })
         {
             if (!await roles.RoleExistsAsync(nombre))
             {
