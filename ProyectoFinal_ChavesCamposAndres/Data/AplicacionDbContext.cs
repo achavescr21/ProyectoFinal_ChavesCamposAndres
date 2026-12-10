@@ -19,6 +19,11 @@ public class AplicacionDbContext : IdentityDbContext<Usuario>
         builder.Entity<Carrera>().ToTable("Carreras");
         builder.Entity<Curso>().ToTable("Cursos");
         builder.Entity<Docente>().ToTable("Docentes");
+        builder.Entity<Docente>().HasIndex(x => x.Correo).IsUnique();
+        builder.Entity<Docente>().HasIndex(x => x.UsuarioId).IsUnique();
+        builder.Entity<Docente>().HasOne(x => x.Usuario).WithMany()
+            .HasForeignKey(x => x.UsuarioId)
+            .OnDelete(DeleteBehavior.Restrict);
         builder.Entity<Matricula>().ToTable("Matriculas");
         builder.Entity<Carrera>().HasIndex(x => x.Codigo).IsUnique();
         builder.Entity<Curso>().HasIndex(x => x.Codigo).IsUnique();

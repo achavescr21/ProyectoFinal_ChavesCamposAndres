@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Matricula>
+@{
+    ViewData["Title"] = "Estudiantes matriculados";
+}
+
+<h1>Estudiantes matriculados</h1>
+<p>@ViewBag.Curso</p>
+@if (!Model.Any())
+{
+    <p>Este curso todavía no tiene estudiantes matriculados.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Identificación</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Fecha de matrícula</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var matricula in Model)
+                {
+                    <tr>
+                        <td>@matricula.Estudiante?.Identificacion</td>
+                        <td>@matricula.Estudiante?.Usuario?.NombreCompleto</td>
+                        <td>@matricula.Estudiante?.Usuario?.Email</td>
+                        <td>@matricula.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<a class="boton secundario" asp-action="Index">Volver a mis cursos</a>

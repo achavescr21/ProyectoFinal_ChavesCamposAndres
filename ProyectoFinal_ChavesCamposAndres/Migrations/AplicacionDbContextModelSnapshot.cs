@@ -295,12 +295,22 @@ namespace ProyectoFinal_ChavesCamposAndres.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<string>("UsuarioId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CarreraId");
 
+                    b.HasIndex("Correo")
+                        .IsUnique();
+
                     b.HasIndex("Identificacion")
                         .IsUnique();
+
+                    b.HasIndex("UsuarioId")
+                        .IsUnique()
+                        .HasFilter("[UsuarioId] IS NOT NULL");
 
                     b.ToTable("Docentes", (string)null);
 
@@ -544,7 +554,14 @@ namespace ProyectoFinal_ChavesCamposAndres.Migrations
                         .HasForeignKey("CarreraId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("ProyectoFinal_ChavesCamposAndres.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Carrera");
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("ProyectoFinal_ChavesCamposAndres.Models.Estudiante", b =>
