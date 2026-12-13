@@ -1,0 +1,16 @@
+﻿@model MatriculaVM
+
+<div class="resumen">
+    <p>
+        Estudiante:
+        <strong>@Model.Estudiante.Usuario?.NombreCompleto</strong>
+    </p>
+    <p>
+        Carrera:
+        <strong>@Model.Estudiante.Carrera?.Nombre</strong>
+    </p>
+    <p>
+        Cursos: <strong>@Model.Cursos.Count</strong>.
+        Total de créditos: <strong>@Model.TotalCreditos</strong>.
+    </p>
+</div>

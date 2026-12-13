@@ -1,51 +1,37 @@
-# ProyectoFinal_ChavesCamposAndres
+# MatrículaU
 
-MatrículaU
+Sistema web para registrar estudiantes, administrar la oferta académica y realizar matrículas universitarias.
 
-Sistema de matrícula universitaria desarrollado con ASP.NET Core MVC.
+## Tecnologías
 
-Requisitos.
+ASP.NET Core MVC, .NET 8, Entity Framework Core, SQL Server, ASP.NET Identity, Razor, jQuery y Chart.js.
 
-Visual Studio 2022 con desarrollo de ASP.NET y web.
-SDK de .NET 8.
-SQL Server Express LocalDB.
 
-Ejecución.
+## Uso
 
-1. Abrir la solución ProyectoFinal_ChavesCamposAndres en Visual Studio.
-2. Restaurar los paquetes NuGet.
-3. Establecer ProyectoFinal_ChavesCamposAndres como proyecto de inicio.
-4. Abrir Administrar secretos de usuario desde el menú del proyecto.
-5. Configurar Administrador:Correo y Administrador:Clave.
-6. La contraseña debe tener al menos ocho caracteres e incluir mayúscula, minúscula, número y símbolo.
-7. Abrir la Consola del Administrador de paquetes.
-8. Seleccionar ProyectoFinal_ChavesCamposAndres como proyecto predeterminado.
-9. Ejecutar Update-Database.
-10. Iniciar la aplicación con F5.
+El estudiante crea su cuenta, selecciona su carrera, consulta los cursos disponibles y utiliza los filtros para localizar las materias. Después selecciona cursos, revisa el resumen y confirma la matrícula. La información registrada se consulta en Mi matrícula.
 
-Acceso.
+El administrador mantiene carreras, cursos y docentes. También asocia cursos con carreras, asigna docentes y habilita sus cuentas de acceso.
 
-La cuenta administrativa se crea al iniciar la aplicación, utilizando los valores configurados en los secretos de usuario.
+El docente consulta Mis cursos y abre Ver estudiantes para revisar las matrículas de los cursos que tiene asignados.
 
-Las cuentas estudiantiles se crean desde la opción Crear cuenta.
+## Reglas principales
 
-Funcionalidades disponibles hasta el momento en este segundo avance.
+- Cada estudiante consulta y matricula cursos de su carrera.
+- Un estudiante no puede matricular dos veces el mismo curso.
+- La confirmación registra el conjunto de cursos mediante una transacción.
+- Un docente se asigna a cursos de su misma carrera.
+- Una carrera con información relacionada no puede eliminarse.
+- Un curso matriculado no puede eliminarse ni cambiarse de carrera.
+- Un docente con cursos asignados no puede eliminarse.
 
-Registro de estudiantes con selección de carrera.
-Inicio y cierre de sesión.
-Control de acceso para estudiantes y administradores.
-Consulta de carreras disponibles.
-Consulta de cursos correspondientes a la carrera del estudiante.
-Registro, consulta, modificación y eliminación de carreras.
-Registro, consulta, modificación y eliminación de cursos.
-Validación de datos obligatorios y códigos duplicados.
-Protección de registros que tienen información académica relacionada.
+## Organización
 
-Base de datos.
+Models contiene las entidades; ViewModels, los datos de formularios y consultas; Data, el contexto y los roles; Controllers, las acciones; Views, las pantallas; Migrations, el historial de la base; y wwwroot, los recursos de la interfaz.
 
-La base se crea mediante las migraciones incluidas en el proyecto.
+La base contiene cinco tablas académicas y siete tablas de ASP.NET Identity. Matriculas almacena la relación entre estudiantes y cursos. El historial de migraciones es una tabla técnica adicional.
 
-Contiene las tablas Estudiantes, Carreras, Cursos, Docentes y Matriculas, además de las tablas de ASP.NET Identity.
+## Bibliotecas
 
-Gracias.
+Chart.js 4.6.3 se incluye en wwwroot/lib/chartjs junto con su licencia. El gráfico administrativo consulta cantidades reales de matrículas y presenta la misma información en una tabla.
 

@@ -1,0 +1,31 @@
+﻿@model FiltrosCursosVM
+
+<form asp-controller="@Model.Controlador"
+      asp-action="@Model.Accion"
+      method="get"
+      data-filtro-ajax
+      class="filtros">
+    <div class="campo">
+        <label asp-for="Busqueda">Código o nombre</label>
+        <input asp-for="Busqueda" placeholder="Buscar curso" />
+    </div>
+    <div class="campo">
+        <label asp-for="Creditos">Créditos</label>
+        <input asp-for="Creditos"
+               type="number"
+               min="1"
+               step="1"
+               placeholder="Todos" />
+    </div>
+    @if (Model.Carreras.Count > 0)
+    {
+        <div class="campo">
+            <label asp-for="CarreraId">Carrera</label>
+            <select asp-for="CarreraId" asp-items="Model.Carreras">
+                <option value="">Todas las carreras</option>
+            </select>
+        </div>
+    }
+
+    <button class="boton" type="submit">Buscar</button>
+</form>

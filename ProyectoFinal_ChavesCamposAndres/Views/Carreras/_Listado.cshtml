@@ -1,0 +1,43 @@
+﻿@model PaginaVM<Carrera>
+
+@if (Model.Elementos.Count == 0)
+{
+    <p>No hay carreras con los criterios indicados.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <th>Acciones</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var carrera in Model.Elementos)
+                {
+                    <tr>
+                        <td>@carrera.Codigo</td>
+                        <td>@carrera.Nombre</td>
+                        @if (User.IsInRole("Administrador"))
+                        {
+                            <td>
+                                <a class="enlace" asp-action="Editar"
+                                   asp-route-id="@carrera.Id">Editar</a>
+                                <a class="enlace" asp-action="Eliminar"
+                                   asp-route-id="@carrera.Id">Eliminar</a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<partial name="_Paginacion" model="Model" />

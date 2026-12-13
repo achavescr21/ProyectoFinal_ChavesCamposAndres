@@ -1,10 +1,11 @@
 ﻿using ProyectoFinal_ChavesCamposAndres.Data;
 using ProyectoFinal_ChavesCamposAndres.Models;
+using ProyectoFinal_ChavesCamposAndres.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-namespace ProyectoFinal_ChavesCamposAndres.Controllers;
 
+namespace ProyectoFinal_ChavesCamposAndres.Controllers;
 [Authorize]
 public class CarrerasController : Controller
 {
@@ -13,10 +14,28 @@ public class CarrerasController : Controller
     {
         _db = db;
     }
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(
+        string? busqueda,
+        int pagina = 1)
     {
-        return View(await _db.Carreras.AsNoTracking()
-            .OrderBy(x => x.Nombre).ToListAsync());
+        busqueda = (busqueda ?? "").Trim();
+        var consulta = _db.Carreras.AsNoTracking();
+
+        if (busqueda.Length > 0)
+        {
+            consulta = consulta.Where(x =>
+                x.Codigo.Contains(busqueda) ||
+                x.Nombre.Contains(busqueda));
+        }
+        var modelo = await PaginaVM<Carrera>.CrearAsync(
+            consulta.OrderBy(x => x.Nombre).ThenBy(x => x.Id),
+            pagina);
+
+        modelo.Filtros["busqueda"] = busqueda;
+
+        return Request.Headers["X-Requested-With"] == "XMLHttpRequest"
+            ? PartialView("_Listado", modelo)
+            : View(modelo);
     }
     [Authorize(Roles = "Administrador")]
     public IActionResult Crear() => View(new Carrera());
@@ -47,7 +66,6 @@ public class CarrerasController : Controller
             ModelState.AddModelError(
                 string.Empty,
                 "No se pudo guardar la carrera. Revisa el código.");
-
             return View(carrera);
         }
         TempData["Exito"] = "La carrera quedó registrada.";
@@ -86,7 +104,8 @@ public class CarrerasController : Controller
         catch (DbUpdateException)
         {
             ModelState.AddModelError(
-                string.Empty, "No se pudieron guardar los cambios.");
+                string.Empty,
+                "No se pudieron guardar los cambios.");
 
             return View(entrada);
         }

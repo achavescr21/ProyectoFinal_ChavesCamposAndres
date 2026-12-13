@@ -1,0 +1,49 @@
+﻿@model List<Matricula>
+@{
+    ViewData["Title"] = "Mi matrícula";
+
+    var resumen = new MatriculaVM
+    {
+        Estudiante = (Estudiante)ViewBag.Estudiante,
+        Cursos = Model
+            .Where(x => x.Curso != null)
+            .Select(x => x.Curso!)
+            .ToList()
+    };
+}
+<h1>Mi matrícula</h1>
+<partial name="_ResumenMatricula" model="resumen" />
+@if (!Model.Any())
+{
+    <p>Todavía no tienes cursos matriculados.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Curso</th>
+                    <th>Créditos</th>
+                    <th>Docente</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var matricula in Model)
+                {
+                    <tr>
+                        <td>@matricula.Curso?.Codigo</td>
+                        <td>@matricula.Curso?.Nombre</td>
+                        <td>@matricula.Curso?.Creditos</td>
+                        <td>@(matricula.Curso?.Docente?.NombreCompleto ?? "Sin asignar")</td>
+                        <td>@matricula.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+<a class="boton" asp-action="Cursos">Ver cursos disponibles</a>
+<a class="boton secundario" asp-action="Index">Volver al inicio</a>

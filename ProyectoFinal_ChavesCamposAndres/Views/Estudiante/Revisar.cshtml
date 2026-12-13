@@ -1,0 +1,42 @@
+﻿@model MatriculaVM
+@{
+    ViewData["Title"] = "Revisar matrícula";
+}
+
+<h1>Revisar matrícula</h1>
+<partial name="_ResumenMatricula" model="Model" />
+<div class="tabla-contenedor">
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Curso</th>
+                <th>Créditos</th>
+                <th>Docente</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var curso in Model.Cursos)
+            {
+                <tr>
+                    <td>@curso.Codigo</td>
+                    <td>@curso.Nombre</td>
+                    <td>@curso.Creditos</td>
+                    <td>@(curso.Docente?.NombreCompleto ?? "Sin asignar")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<form asp-action="Confirmar" method="post">
+    @foreach (var curso in Model.Cursos)
+    {
+        <input type="hidden" name="cursoIds" value="@curso.Id" />
+    }
+    <button class="boton" type="submit">Confirmar matrícula</button>
+    <a class="boton secundario"
+       asp-action="Cursos"
+       asp-route-seleccion="@string.Join(",", Model.Cursos.Select(x => x.Id))">
+        Cambiar selección
+    </a>
+</form>

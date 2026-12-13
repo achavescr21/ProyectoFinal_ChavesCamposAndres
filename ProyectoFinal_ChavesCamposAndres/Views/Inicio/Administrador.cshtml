@@ -1,21 +1,29 @@
-﻿@{
+﻿@model ResumenVM
+@{
     ViewData["Title"] = "Panel administrativo";
 }
 <h1>Panel administrativo</h1>
 <p>Selecciona la información académica que necesitas gestionar.</p>
+<div class="resumen">
+    <span>Estudiantes: <strong>@Model.Estudiantes</strong></span>
+    <span>Carreras: <strong>@Model.Carreras</strong></span>
+    <span>Cursos: <strong>@Model.Cursos</strong></span>
+    <span>Docentes: <strong>@Model.Docentes</strong></span>
+    <span>Matrículas: <strong>@Model.Matriculas</strong></span>
+</div>
 <section class="opcion">
     <h2>Carreras</h2>
     <p>Registro y mantenimiento de carreras universitarias.</p>
-    <a class="boton" asp-controller="Carreras" asp-action="Index">
-        Gestionar carreras
-    </a>
+    <a class="boton"
+       asp-controller="Carreras"
+       asp-action="Index">Gestionar carreras</a>
 </section>
 <section class="opcion">
     <h2>Cursos</h2>
-    <p>Registro de cursos y asociación con carreras.</p>
-    <a class="boton" asp-controller="Cursos" asp-action="Index">
-        Gestionar cursos
-    </a>
+    <p>Registro de cursos, asociación con carreras y asignación de docentes.</p>
+    <a class="boton"
+       asp-controller="Cursos"
+       asp-action="Index">Gestionar cursos</a>
 </section>
 <section class="opcion">
     <h2>Docentes</h2>
@@ -24,3 +32,19 @@
        asp-controller="Docentes"
        asp-action="Index">Gestionar docentes</a>
 </section>
+<section>
+    <h2>Matrículas por curso</h2>
+    <p>Se muestran hasta diez cursos, ordenados por cantidad de matrículas.</p>
+    <div class="grafico">
+        <canvas id="grafico-matriculas"
+                data-url="@Url.Action("Resumen")"
+                role="img"
+                aria-label="Cantidad de matrículas por curso"></canvas>
+    </div>
+    <p id="estado-grafico" role="status"></p>
+    <div id="datos-grafico" class="tabla-contenedor"></div>
+</section>
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js"></script>
+    <script src="~/js/resumen.js" asp-append-version="true"></script>
+}

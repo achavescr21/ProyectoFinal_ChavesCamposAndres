@@ -36,6 +36,9 @@
             {
                 <a asp-controller="Estudiante"
                    asp-action="Cursos">Cursos disponibles</a>
+                <a asp-controller="Estudiante" asp-action="MiMatricula">
+                    Mi matrícula
+                </a>
             }
             <form asp-controller="Cuenta" asp-action="Salir" method="post">
                 <button class="salir" type="submit">Cerrar sesión</button>
@@ -48,11 +51,11 @@
         {
             <div class="aviso" role="status">@mensaje</div>
         }
-
+        <p id="error-ajax" class="errores" role="alert"></p>
         @RenderBody()
     </main>
-
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/ajax.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
