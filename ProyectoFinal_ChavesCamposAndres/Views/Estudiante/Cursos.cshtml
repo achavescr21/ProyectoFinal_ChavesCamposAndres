@@ -1,37 +1,47 @@
-﻿@model IEnumerable<Curso>
+﻿@model CatalogoVM
 @{
     ViewData["Title"] = "Cursos disponibles";
+    var visibles = Model.Pagina.Elementos
+        .Select(x => x.Id)
+        .ToHashSet();
 }
 <h1>Cursos disponibles</h1>
-<p>Carrera: @ViewBag.Carrera</p>
-@if (!Model.Any())
-{
-    <p>No hay cursos disponibles para tu carrera.</p>
-}
-else
-{
-    <div class="tabla-contenedor">
-        <table>
-            <thead>
-                <tr>
-                    <th>Código</th>
-                    <th>Curso</th>
-                    <th>Créditos</th>
-                    <th>Docente</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var curso in Model)
-                {
-                    <tr>
-                        <td>@curso.Codigo</td>
-                        <td>@curso.Nombre</td>
-                        <td>@curso.Creditos</td>
-                        <td>@(curso.Docente?.NombreCompleto ?? "Sin asignar")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+<p>Carrera: @Model.Estudiante.Carrera?.Nombre</p>
+<p>Selecciona los cursos que deseas matricular.</p>
+<div asp-validation-summary="All" class="errores"></div>
+<partial name="_FiltrosCursos" model="Model.Filtros" />
+<form asp-action="Revisar" method="post" id="form-matricula">
+    <div id="resultados" aria-live="polite">
+        <partial name="_ListadoCatalogo" model="Model" />
     </div>
+    <div id="seleccion-oculta">
+        @foreach (var curso in Model.Cursos.Where(x => !visibles.Contains(x.Id)))
+        {
+            <input type="hidden"
+                   name="cursoIds"
+                   value="@curso.Id"
+                   data-creditos="@curso.Creditos"
+                   data-codigo="@curso.Codigo"
+                   data-nombre="@curso.Nombre" />
+        }
+    </div>
+    <div class="resumen">
+        <p>
+            Cursos seleccionados:
+            <strong id="cantidad-seleccion">@Model.Cursos.Count</strong>.
+        </p>
+        <p>
+            Total de créditos:
+            <strong id="creditos-seleccion">@Model.TotalCreditos</strong>.
+        </p>
+        <ul id="lista-seleccion"></ul>
+    </div>
+    <button class="boton" type="submit" id="revisar-matricula">
+        Revisar matrícula
+    </button>
+
+    <a class="boton secundario" asp-action="Index">Volver al inicio</a>
+</form>
+@section Scripts {
+    <script src="~/js/seleccion.js" asp-append-version="true"></script>
 }
-<a asp-action="Index" class="boton secundario">Volver al inicio</a>

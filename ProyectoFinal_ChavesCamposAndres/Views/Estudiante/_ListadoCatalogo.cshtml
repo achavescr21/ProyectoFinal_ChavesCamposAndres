@@ -1,0 +1,52 @@
+﻿@model CatalogoVM
+
+@if (!Model.Pagina.Elementos.Any())
+{
+    <p>No hay cursos disponibles para tu carrera con los criterios indicados.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Selección</th>
+                    <th>Código</th>
+                    <th>Curso</th>
+                    <th>Créditos</th>
+                    <th>Docente</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var curso in Model.Pagina.Elementos)
+                {
+                    <tr>
+                        <td>
+                            @if (Model.Matriculados.Contains(curso.Id))
+                            {
+                                <span>Matriculado</span>
+                            }
+                            else
+                            {
+                                <input type="checkbox"
+                                       class="seleccionar-curso"
+                                       name="cursoIds"
+                                       value="@curso.Id"
+                                       data-creditos="@curso.Creditos"
+                                       data-codigo="@curso.Codigo"
+                                       data-nombre="@curso.Nombre"
+                                       checked="@(Model.Seleccionados.Contains(curso.Id))"
+                                       aria-label="Seleccionar @curso.Codigo" />
+                            }
+                        </td>
+                        <td>@curso.Codigo</td>
+                        <td>@curso.Nombre</td>
+                        <td>@curso.Creditos</td>
+                        <td>@(curso.Docente?.NombreCompleto ?? "Sin asignar")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+<partial name="_Paginacion" model="Model.Pagina" />

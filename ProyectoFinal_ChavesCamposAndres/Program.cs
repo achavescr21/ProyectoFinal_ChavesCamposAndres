@@ -35,6 +35,32 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Cuenta/Ingresar";
     options.AccessDeniedPath = "/Cuenta/AccesoDenegado";
+    options.Events.OnRedirectToLogin = contexto =>
+    {
+        if (contexto.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+        {
+            contexto.Response.StatusCode =
+                StatusCodes.Status401Unauthorized;
+        }
+        else
+        {
+            contexto.Response.Redirect(contexto.RedirectUri);
+        }
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = contexto =>
+    {
+        if (contexto.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+        {
+            contexto.Response.StatusCode =
+                StatusCodes.Status403Forbidden;
+        }
+        else
+        {
+            contexto.Response.Redirect(contexto.RedirectUri);
+        }
+        return Task.CompletedTask;
+    };
 });
 var app = builder.Build();
 if (!app.Environment.IsDevelopment())

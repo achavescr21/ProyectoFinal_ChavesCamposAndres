@@ -1,0 +1,38 @@
+﻿@model PaginacionVM
+@{
+    var inicio = Math.Max(1, Model.Numero - 2);
+    var fin = Math.Min(Model.TotalPaginas, inicio + 4);
+}
+<div class="paginacion">
+    <p>@Model.TotalRegistros registros. Página @Model.Numero de @Model.TotalPaginas.</p>
+    <nav aria-label="Paginación">
+        @if (Model.Numero > 1)
+        {
+            <a class="boton secundario"
+               asp-action="@Model.Accion"
+               asp-all-route-data="Model.ParametrosPara(Model.Numero - 1)"
+               data-pagina>Anterior</a>
+        }
+        @for (var numero = inicio; numero <= fin; numero++)
+        {
+            if (numero == Model.Numero)
+            {
+                <span class="boton" aria-current="page">@numero</span>
+            }
+            else
+            {
+                <a class="boton secundario"
+                   asp-action="@Model.Accion"
+                   asp-all-route-data="Model.ParametrosPara(numero)"
+                   data-pagina>@numero</a>
+            }
+        }
+        @if (Model.Numero < Model.TotalPaginas)
+        {
+            <a class="boton secundario"
+               asp-action="@Model.Accion"
+               asp-all-route-data="Model.ParametrosPara(Model.Numero + 1)"
+               data-pagina>Siguiente</a>
+        }
+    </nav>
+</div>

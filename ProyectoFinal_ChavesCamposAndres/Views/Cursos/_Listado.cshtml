@@ -1,0 +1,48 @@
+﻿@model PaginaVM<Curso>
+
+@if (Model.Elementos.Count == 0)
+{
+    <p>No hay cursos con los criterios indicados.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Curso</th>
+                    <th>Créditos</th>
+                    <th>Carrera</th>
+                    <th>Docente</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var curso in Model.Elementos)
+                {
+                    <tr>
+                        <td>@curso.Codigo</td>
+                        <td>@curso.Nombre</td>
+                        <td>@curso.Creditos</td>
+                        <td>@curso.Carrera?.Nombre</td>
+                        <td>@(curso.Docente?.NombreCompleto ?? "Sin asignar")</td>
+                        <td>
+                            <a class="enlace"
+                               asp-controller="Asignaciones"
+                               asp-action="Docente"
+                               asp-route-id="@curso.Id">Asignar docente</a>
+                            <a class="enlace"
+                               asp-action="Editar"
+                               asp-route-id="@curso.Id">Editar</a>
+                            <a class="enlace"
+                               asp-action="Eliminar"
+                               asp-route-id="@curso.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+<partial name="_Paginacion" model="Model" />

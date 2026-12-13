@@ -1,5 +1,7 @@
-﻿using ProyectoFinal_ChavesCamposAndres.Data;
+﻿using System.Data;
+using ProyectoFinal_ChavesCamposAndres.Data;
 using ProyectoFinal_ChavesCamposAndres.Models;
+using ProyectoFinal_ChavesCamposAndres.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -18,16 +20,58 @@ public class CursosController : Controller
     {
         ViewBag.Carreras = new SelectList(
             await _db.Carreras.AsNoTracking()
-                .OrderBy(x => x.Nombre).ToListAsync(),
+                .OrderBy(x => x.Nombre)
+                .ToListAsync(),
             "Id", "Nombre", seleccion);
     }
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(
+        string? busqueda,
+        int? creditos,
+        int? carreraId,
+        int pagina = 1)
     {
-        return View(await _db.Cursos.AsNoTracking()
+        busqueda = (busqueda ?? "").Trim();
+        var consulta = _db.Cursos.AsNoTracking()
             .Include(x => x.Carrera)
             .Include(x => x.Docente)
-            .OrderBy(x => x.Codigo)
-            .ToListAsync());
+            .AsQueryable();
+        if (busqueda.Length > 0)
+        {
+            consulta = consulta.Where(x =>
+                x.Codigo.Contains(busqueda) ||
+                x.Nombre.Contains(busqueda));
+        }
+        if (creditos.HasValue)
+        {
+            consulta = consulta.Where(x => x.Creditos == creditos.Value);
+        }
+        if (carreraId.HasValue)
+        {
+            consulta = consulta.Where(x => x.CarreraId == carreraId.Value);
+        }
+        var modelo = await PaginaVM<Curso>.CrearAsync(
+            consulta.OrderBy(x => x.Codigo).ThenBy(x => x.Id),
+            pagina);
+        modelo.Filtros["busqueda"] = busqueda;
+        modelo.Filtros["creditos"] = creditos?.ToString() ?? "";
+        modelo.Filtros["carreraId"] = carreraId?.ToString() ?? "";
+        ViewBag.Filtros = new FiltrosCursosVM
+        {
+            Busqueda = busqueda,
+            Creditos = creditos,
+            CarreraId = carreraId,
+            Carreras = await _db.Carreras.AsNoTracking()
+                .OrderBy(x => x.Nombre)
+                .Select(x => new SelectListItem
+                {
+                    Value = x.Id.ToString(),
+                    Text = x.Nombre
+                })
+                .ToListAsync()
+        };
+        return Request.Headers["X-Requested-With"] == "XMLHttpRequest"
+            ? PartialView("_Listado", modelo)
+            : View(modelo);
     }
     public async Task<IActionResult> Crear()
     {
@@ -51,7 +95,8 @@ public class CursosController : Controller
         if (!await _db.Carreras.AnyAsync(x => x.Id == curso.CarreraId))
         {
             ModelState.AddModelError(
-                nameof(curso.CarreraId), "Selecciona una carrera válida.");
+                nameof(curso.CarreraId),
+                "Selecciona una carrera válida.");
         }
         if (!ModelState.IsValid)
         {
@@ -85,12 +130,16 @@ public class CursosController : Controller
     }
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Editar(
-        int id, [Bind("Id,Codigo,Nombre,Creditos,CarreraId")] Curso entrada)
+        int id,
+        [Bind("Id,Codigo,Nombre,Creditos,CarreraId")] Curso entrada)
     {
         if (id != entrada.Id)
         {
             return NotFound();
         }
+        await using var transaccion =
+            await _db.Database.BeginTransactionAsync(
+                IsolationLevel.Serializable);
         var curso = await _db.Cursos.FindAsync(id);
         if (curso is null)
         {
@@ -101,10 +150,11 @@ public class CursosController : Controller
         if (!await _db.Carreras.AnyAsync(x => x.Id == entrada.CarreraId))
         {
             ModelState.AddModelError(
-                nameof(entrada.CarreraId), "Selecciona una carrera válida.");
+                nameof(entrada.CarreraId),
+                "Selecciona una carrera válida.");
         }
-        if (curso.CarreraId != entrada.CarreraId
-            && await _db.Matriculas.AnyAsync(x => x.CursoId == id))
+        if (curso.CarreraId != entrada.CarreraId &&
+            await _db.Matriculas.AnyAsync(x => x.CursoId == id))
         {
             ModelState.AddModelError(
                 nameof(entrada.CarreraId),
@@ -124,12 +174,13 @@ public class CursosController : Controller
         try
         {
             await _db.SaveChangesAsync();
+            await transaccion.CommitAsync();
         }
         catch (DbUpdateException)
         {
             ModelState.AddModelError(
-                string.Empty, "No se pudieron guardar los cambios.");
-
+                string.Empty,
+                "No se pudieron guardar los cambios.");
             return View(entrada);
         }
         TempData["Exito"] = "Los cambios quedaron guardados.";
@@ -174,7 +225,6 @@ public class CursosController : Controller
         catch (DbUpdateException)
         {
             ViewBag.Bloqueada = true;
-
             ModelState.AddModelError(
                 string.Empty,
                 "El curso tiene registros relacionados y no puede eliminarse.");
